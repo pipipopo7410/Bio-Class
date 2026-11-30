@@ -7,7 +7,10 @@ const dialog=$('install-dialog');
 let catalog=[];
 let cachedModules=new Set();
 const SITE_ROOT=new URL('./',location.href);
-const fallbackData={"version":"5.3.5","title":"剛剛の數位小教室","topics":[{"id":"plant","name":"植物","children":[{"id":"plant-classification","name":"分類","url":"https://pipipopo7410.github.io/Plant-Classification/"},{"id":"plant-physiology","name":"運輸與光合","url":"https://pipipopo7410.github.io/Plant-2-Physiology/"},{"id":"plant-reproduction","name":"生殖與遺傳","url":"https://pipipopo7410.github.io/Plant-Reproduction/"}]},{"id":"enzyme","name":"酵素","url":"https://pipipopo7410.github.io/Enzyme-PhET/"},{"id":"circulation","name":"循環","children":[{"id":"circulation-2d","name":"2D 血液循環","url":"https://pipipopo7410.github.io/Circulation-2D/"},{"id":"circulation-3d-new","name":"3D 血液循環","url":"https://pipipopo7410.github.io/Circulation-3D/"}]},{"id":"nervous-topic","name":"神經","children":[{"id":"nervous","name":"字卡","url":"https://pipipopo7410.github.io/Nervous-WordCards/"},{"id":"nervous-3d","name":"3D","url":"https://pipipopo7410.github.io/Nervous-3D/"}]},{"id":"glucose","name":"血糖","url":"https://pipipopo7410.github.io/Glucose-WordCards/"},{"id":"ammonia","name":"排氨","url":"https://pipipopo7410.github.io/Ammonia-WordCards/"},{"id":"reproduction","name":"生殖","url":"https://pipipopo7410.github.io/Chromosome-Counting/"},{"id":"genetics","name":"遺傳","url":"https://pipipopo7410.github.io/Genetics-Monsters/"},{"id":"taxonomy","name":"分類","children":[{"id":"taxonomy-1","name":"整體複習","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":1},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage1.html"]},{"id":"taxonomy-2","name":"單一生物特徵","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":2},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage2.html"]},{"id":"taxonomy-3","name":"分類判斷","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":3},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage3.html"]},{"id":"taxonomy-4","name":"檢索表練習","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":4},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage4.html"]}]},{"id":"ecology-mark-recapture","name":"捉放法","url":"https://pipipopo7410.github.io/Ecology-MarkRecapture/"},{"id":"external-human-atlas","name":"3D 人體","url":"https://human-atlas-2s7.pages.dev/","external":true,"credit":"undergravity","repo":"https://github.com/undergravity/human-atlas"},{"id":"external-bioscape","name":"3D 細胞","url":"https://sldyns.github.io/bioscape/#/","external":true,"credit":"Kun Qian（錢坤）","repo":"https://github.com/sldyns/bioscape"}]};
+// Filled by GitHub Actions build with a unique deployment revision.
+const PORTAL_BUILD_ID='__GG_BUILD_ID__';
+const PORTAL_VERSION='5.3.7';
+const fallbackData={"version":"5.3.7","title":"剛剛の數位小教室","topics":[{"id":"plant","name":"植物","children":[{"id":"plant-classification","name":"分類","url":"https://pipipopo7410.github.io/Plant-Classification/"},{"id":"plant-physiology","name":"運輸與光合","url":"https://pipipopo7410.github.io/Plant-2-Physiology/"},{"id":"plant-reproduction","name":"生殖與遺傳","url":"https://pipipopo7410.github.io/Plant-Reproduction/"}]},{"id":"enzyme","name":"酵素","url":"https://pipipopo7410.github.io/Enzyme-PhET/"},{"id":"circulation","name":"循環","children":[{"id":"circulation-2d","name":"2D 血液循環","url":"https://pipipopo7410.github.io/Circulation-2D/"},{"id":"circulation-3d-new","name":"3D 血液循環","url":"https://pipipopo7410.github.io/Circulation-3D/"}]},{"id":"nervous-topic","name":"神經","children":[{"id":"nervous","name":"字卡","url":"https://pipipopo7410.github.io/Nervous-WordCards/"},{"id":"nervous-3d","name":"3D","url":"https://pipipopo7410.github.io/Nervous-3D/"}]},{"id":"glucose","name":"血糖","url":"https://pipipopo7410.github.io/Glucose-WordCards/"},{"id":"ammonia","name":"排氨","url":"https://pipipopo7410.github.io/Ammonia-WordCards/"},{"id":"reproduction","name":"生殖","url":"https://pipipopo7410.github.io/Chromosome-Counting/"},{"id":"genetics","name":"遺傳","url":"https://pipipopo7410.github.io/Genetics-Monsters/"},{"id":"taxonomy","name":"分類","children":[{"id":"taxonomy-1","name":"整體複習","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":1},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage1.html"]},{"id":"taxonomy-2","name":"單一生物特徵","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":2},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage2.html"]},{"id":"taxonomy-3","name":"分類判斷","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":3},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage3.html"]},{"id":"taxonomy-4","name":"檢索表練習","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":4},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage4.html"]}]},{"id":"ecology-mark-recapture","name":"捉放法","url":"https://pipipopo7410.github.io/Ecology-MarkRecapture/"},{"id":"external-human-atlas","name":"3D 人體","url":"https://human-atlas-2s7.pages.dev/","external":true,"credit":"undergravity","repo":"https://github.com/undergravity/human-atlas"},{"id":"external-bioscape","name":"3D 細胞","url":"https://sldyns.github.io/bioscape/#/","external":true,"credit":"Kun Qian（錢坤）","repo":"https://github.com/sldyns/bioscape"}]};
 function isSafeUrl(x){try{const u=new URL(x,location.href);return u.protocol==='https:'||u.protocol==='http:';}catch{return false;}}
 function normalize(list){
   if(!Array.isArray(list))throw new Error('單元格式錯誤');
@@ -61,7 +64,7 @@ async function refreshOfflineLocations(){
   render();
  }catch(err){console.warn('目前不使用本機教材入口',err);}
 }
-function goHome(){if(location.hash){history.pushState(null,'',location.pathname+location.search);render();}}
+function goHome(){if(location.hash){history.pushState(null,'',location.pathname+location.search);render();applyPendingUpdate();}}
 function updateGridLayout(){
   if(grid.classList.contains('children')){
     grid.style.removeProperty('--home-cols');
@@ -143,13 +146,93 @@ window.addEventListener('popstate',render);
 window.addEventListener('hashchange',render);
 window.addEventListener('resize',updateGridLayout);
 $('install-help').addEventListener('click',()=>dialog.showModal());
-$('close-install').addEventListener('click',()=>dialog.close());
-$('done-install').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
+$('close-install').addEventListener('click',()=>{dialog.close();applyPendingUpdate();});
+$('done-install').addEventListener('click',()=>{dialog.close();applyPendingUpdate();});
+dialog.addEventListener('click',e=>{if(e.target===dialog){dialog.close();applyPendingUpdate();}});
 (async()=>{
   catalog=await getCatalog();render();
   if(location.protocol!=='file:'&&'caches' in window)refreshOfflineLocations();
   if(location.protocol==='https:'&&'serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('首頁快取未啟用',err));
+    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(err=>console.warn('首頁快取未啟用',err));
   }
 })();
+
+
+// v5.3.7: check the deployed build once on page entry, or on explicit user request.
+// Never poll periodically, check on focus/online, or erase offline lesson data.
+const updateCheckButton=$('update-check');
+const updateStatus=$('update-status');
+let updateToastTimer=null;
+let updateCheckInFlight=null;
+let pendingBuildId=null;
+function showUpdateStatus(message,sticky=false){
+ if(!updateStatus)return;
+ updateStatus.textContent=message;
+ updateStatus.hidden=false;
+ if(updateToastTimer)clearTimeout(updateToastTimer);
+ if(!sticky)updateToastTimer=setTimeout(()=>{updateStatus.hidden=true;},3500);
+}
+function onHomeAndIdle(){return !document.hidden&&!location.hash&&!dialog.open;}
+function canReloadToBuild(buildId){
+ try{return sessionStorage.getItem('gg-portal-reloaded-for')!==buildId;}
+ catch{return true;}
+}
+function rememberReload(buildId){
+ try{sessionStorage.setItem('gg-portal-reloaded-for',buildId);}catch(_err){}
+}
+async function applyPendingUpdate(){
+ if(!pendingBuildId||!onHomeAndIdle())return;
+ const rev=pendingBuildId;
+ if(!canReloadToBuild(rev)){
+  showUpdateStatus('新版已發布，請關閉網站後重新開啟',true);
+  return;
+ }
+ pendingBuildId=null;
+ rememberReload(rev);
+ showUpdateStatus('發現新版，正在更新首頁…',true);
+ if('serviceWorker' in navigator){
+  try{
+   const r=await navigator.serviceWorker.getRegistration();
+   if(r)await Promise.race([r.update(),new Promise(resolve=>setTimeout(resolve,2500))]);
+  }catch(_err){}
+ }
+ // A normal reload is sufficient: the new worker uses network-first for the shell.
+ // If the previous worker still controls navigation, the changed worker can claim it.
+ location.reload();
+}
+async function checkPortalVersion(manual=false){
+ if(updateCheckInFlight)return updateCheckInFlight;
+ updateCheckInFlight=(async()=>{
+  if(location.protocol==='file:'){
+   if(manual)showUpdateStatus('測試檔無法查詢正式版本');return;
+  }
+  if(!navigator.onLine){if(manual)showUpdateStatus('目前離線，繼續使用已下載版本');return;}
+  if(manual){updateCheckButton.disabled=true;showUpdateStatus('正在檢查最新版…',true);}
+  try{
+   const url=new URL('./portal-version.json',SITE_ROOT);
+   url.searchParams.set('check',String(Date.now()));
+   const res=await fetch(url.href,{cache:'no-store'});
+   if(!res.ok)throw new Error('HTTP '+res.status);
+   const data=await res.json();
+   if(typeof data.buildId!=='string'||!data.buildId||typeof data.version!=='string')throw new Error('版本資料無效');
+   if(data.buildId!==PORTAL_BUILD_ID){
+    pendingBuildId=data.buildId;
+    if(onHomeAndIdle())await applyPendingUpdate();
+    else showUpdateStatus('新版已就緒，返回首頁後會自動更新',true);
+   }else if(manual)showUpdateStatus('已是最新版 v'+data.version);
+  }catch(err){if(manual)showUpdateStatus('目前無法確認版本，請檢查網路');}
+  finally{if(updateCheckButton)updateCheckButton.disabled=false;}
+ })();
+ try{await updateCheckInFlight;}finally{updateCheckInFlight=null;}
+}
+if(updateCheckButton)updateCheckButton.addEventListener('click',()=>checkPortalVersion(true));
+if(location.protocol!=='file:'){
+ // Exactly one automatic version probe per page entry. Further probes require
+ // the teacher to press the update button; focus, reconnect and time do not poll.
+ window.addEventListener('load',()=>{setTimeout(()=>checkPortalVersion(false),800);});
+ // When an update was already discovered inside a submenu/dialog, apply it once
+ // the pupil is safely back on a visible, idle homepage (no further network probe).
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)applyPendingUpdate();});
+ window.addEventListener('popstate',applyPendingUpdate);
+ window.addEventListener('hashchange',applyPendingUpdate);
+}

@@ -114,3 +114,11 @@ html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none}
   .grid-stage .grid .tile-external{gap:3px}
   .grid-stage .grid .tile-external .external-credit{font-size:10px}
 }
+
+/* v5.3.6: discrete version check; notification floats without changing grid dimensions. */
+.update-check{display:grid;place-items:center;width:43px;height:43px;flex-shrink:0;border-radius:50%;border:1px solid #e6e2ea;background:#fff;color:#61718b;cursor:pointer;box-shadow:0 2px 8px #79677d0d}
+.update-check svg{width:21px;height:21px}.update-check:focus-visible{outline:3px solid #8277c5;outline-offset:3px}
+.update-check[disabled]{opacity:.6;cursor:progress}
+.update-status{position:fixed;top:max(65px,calc(env(safe-area-inset-top) + 54px));right:max(10px,env(safe-area-inset-right));z-index:99;max-width:min(300px,80vw);padding:9px 14px;background:rgba(255,255,255,.97);border:1px solid #ded9e8;border-radius:14px;box-shadow:0 6px 22px #30273b26;color:#52617a;font-size:13px;font-weight:650;line-height:1.4;pointer-events:none;text-align:center}
+.update-status[hidden]{display:none}
+@media(max-width:650px){.header-actions{gap:5px}.update-check{width:37px;height:37px}.update-check svg{width:19px;height:19px}}

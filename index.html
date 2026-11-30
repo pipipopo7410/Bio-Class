@@ -20,7 +20,7 @@
           <h1>剛剛<span class="kana-no">の</span>數位小教室</h1>
         </div>
       </div>
-      <div class="header-actions"><a class="offline-entry" href="./offline.html" title="離線教材下載" aria-label="離線教材下載"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg></a><button class="install-button" id="install-help" type="button" aria-haspopup="dialog" aria-controls="install-dialog">
+      <div class="header-actions"><button class="update-check" id="update-check" type="button" title="檢查是否為最新版" aria-label="檢查是否為最新版"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 1-2.4-5.7"/><path d="M20 4v6h-6"/></svg></button><a class="offline-entry" href="./offline.html" title="離線教材下載" aria-label="離線教材下載"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg></a><button class="install-button" id="install-help" type="button" aria-haspopup="dialog" aria-controls="install-dialog">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M12 7v9m-3-3 3 3 3-3"/></svg>
         <span>安裝教學</span>
       </button></div>
@@ -35,6 +35,7 @@
       <p class="loading">正在載入…</p>
     </main></div>
   </div>
+  <div class="update-status" id="update-status" role="status" aria-live="polite" hidden></div>
   <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
     <div class="dialog-top">
       <h2 id="install-title">安裝到 iPad</h2>
