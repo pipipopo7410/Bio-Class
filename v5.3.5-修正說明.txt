@@ -1,0 +1,1 @@
+Bio-Class v5.3.5：修復捉放法 404。點擊時先檢查同站教材鏡像是否存在，存在才開啟；否則同分頁導向 Ecology-MarkRecapture 原站。保留 12 張卡片、外部連結與 PWA。離線來源包含 Ecology-MarkRecapture。

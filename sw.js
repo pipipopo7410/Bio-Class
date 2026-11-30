@@ -1,7 +1,7 @@
 'use strict';
 // Scope: this portal only (Bio-Class). Mirrored modules are placed under ./apps/<id>/.
 // Never intercept the other original GitHub Pages repositories directly.
-const SHELL='gg-room-shell-v5.3.4-same-tab';
+const SHELL='gg-room-shell-v5.3.5-mirror-fallback';
 const META='gg-room-offline-meta-v1';
 const CACHE_PREFIX='gg-module-v1-';
 const ROOT=new URL('./',self.location.href);
