@@ -1,0 +1,6 @@
+Bio-Class v5.3.4｜2026-11-30
+內部教材（含捉放法）明確指定同分頁開啟，只有 3D 人體、3D 細胞兩個外部網站開新分頁。
+原本 v5.3.3 程式就採相同預設行為；此版只是明確標記以便測試與維護。
+其餘版面、卡片、URL、離線來源與 PWA 功能保留。
+
+正式 Bio-Class 的「捉放法」入口改走同站鏡像路徑 /Bio-Class/apps/ecology-mark-recapture/index.html，以減少已安裝 iPad PWA 跳出 Safari 的可能性。

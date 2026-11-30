@@ -1,0 +1,11 @@
+剛剛の數位小教室 v5.3.3｜捉放法整合（2026-11-30）
+基底：已驗收 v5.3.2；本次只加入「捉放法」自製教材。
+入口：首頁第10張卡片（原先九個教學主題之後、兩個灰白外部連結之前）。
+連結：https://pipipopo7410.github.io/Ecology-MarkRecapture/
+卡片色：淺草綠 #E8F2DF；前九張的色碼、順序與子選單不變。
+離線：原有 13 個教材候選來源新增 Ecology-MarkRecapture，成為 14 個候選來源；實際是否可完整離線，需在 Actions 建置及 iPad 斷網後驗證。
+外部網站：3D 人體與 3D 細胞仍為連網外部連結，不加入離線清單。
+浮動返回按鈕：原 Ecology-MarkRecapture/index.html 已載入 home-button.js，入口整合不另修改原儲存庫。
+PWA：更新 shell cache 版本，保留原有教材與使用者離線 meta cache，不直接刪除其內容。
+部署：完整 ZIP 解壓縮後複製內容到 Bio-Class 根目錄，GitHub Desktop Commit -> Push origin；再確認 Build offline classroom 綠勾。
+本輪只產生本地檔案，沒有寫入 GitHub。
