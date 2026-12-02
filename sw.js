@@ -1,8 +1,8 @@
 'use strict';
-// v5.3.9: every Pages build stamps this file so Safari can detect a new Service Worker.
+// v5.3.10: every Pages build stamps this file so Safari can detect a new Service Worker.
 // The Service Worker scope remains Bio-Class; original lesson repositories are never intercepted.
 const BUILD_ID='__GG_BUILD_ID__';
-const SHELL='gg-room-shell-v5.3.9-'+BUILD_ID;
+const SHELL='gg-room-shell-v5.3.10-'+BUILD_ID;
 const META='gg-room-offline-meta-v1';
 const CACHE_PREFIX='gg-module-v1-';
 const ROOT=new URL('./',self.location.href);
@@ -37,7 +37,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
     fresh.searchParams.set('sw_update',BUILD_ID);
     await client.navigate(fresh.href);
    }
-  }catch(_err){/* iPad Safari may disallow automatic navigation; recovery tile remains available. */}
+  }catch(_err){/* iPad Safari may disallow automatic navigation; the standalone refresh.html page remains available. */}
  }));
 })()));
 async function activeVersion(id){

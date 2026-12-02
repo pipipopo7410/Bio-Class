@@ -1,18 +1,25 @@
-# Bio-Class v5.3.9｜舊版 iPad 畫面不同步修復（2026-12-02）
+# Bio-Class v5.3.10｜移除首頁「更新入口網站」大卡片（2026-12-02）
 
-## 為什麼平板看到「0/2 已驗證」？
-該字串來自 **v4** 的 `hub-v4.js`，舊 Service Worker 的離線「快取優先」造成老版 `index.html`/JS 持續顯示，但 `apps.json` 仍向網路抓新版，所以可見新的「雙人 PK」卻呈現彩色且沒有右上角的版本檢查按鈕。
+## 介面修正
+- **首頁只有 13 張正式教材卡片**，完全移除 v5.3.9 暫時加入的「更新入口網站」卡片。
+- **檢查最新版**維持在右上角，以圓形箭頭圖示顯示，**緊鄰離線下載圖示左側**。點一下才額外檢查；每次進站仍自動檢查一次，沒有三分鐘輪詢。
+- **養分 → 人體消化／酵素**、**雙人 PK（灰色，兩個外部網站之前）**、其餘單元與離線教材設定均不變。
+- `app.js` 額外保留防呆：遇到舊版快取殘留的 `portal-upgrade` 仍不會顯示這張卡片。
 
-## v5.3.9 修正
-- `apps.json` 暫時加入「更新入口網站」修復卡片，讓 **v4 舊首頁也能直接點進去更新**。`app.js` 會將其隱藏，因此 **新版首頁正式卡片數仍是 13 張**。不要刪掉此特殊來源項目，否則舊 iPad 失去內建修復入口。
-- `refresh.html` 會先確認網路和已部署版本，再只解除 Bio-Class 範圍的 Service Worker，移除包含入口首頁的 `gg-room-shell-*` 舊快取；**保留** `gg-module-v1-*` 教材下載與 `gg-room-offline-meta-v1` 進度資料。重新前往帶版本參數的首頁，避開 v4 快取優先策略。離線時不清除。
-- 新版 GitHub Actions 為 `index.html`、`app.js`、`style.css` 的連結加入相同建置識別，防止同一頁出現不同版本的 JS / CSS。Service Worker 啟用時只刷新正在前景且位於首頁的頁面，避免中斷課程。版本查詢仍然只「進站一次＋手動按鈕」。
-- 原有 13 張卡片順序、養分二層、PK 灰色、兩個外部站、16 個離線教材來源等維持不變。
+## 舊 iPad 看不到右上角圖示時
+如果舊版 PWA 的 `index.html` 仍被 v4 Service Worker 快取，它無法顯示新按鈕。請**先將新 ZIP 透過 GitHub Desktop 上傳並確認 GitHub Actions 已完成部署**，再於相同 Safari 瀏覽環境中開啟：
 
-## 平板更新操作
-GitHub Desktop 完整上傳、Commit、Push，確認 Actions 已部署成功。舊版 iPad 連上 Wi-Fi，開啟原本的入口網。如果看到「更新入口網站」，點選它，修復頁會自動更新並返回新版首頁。即使沒有修復卡片，也能在 **舊版入口網站的同一個瀏覽器／主畫面 App 內**開啟 `https://pipipopo7410.github.io/Bio-Class/refresh.html`。Safari 分頁和主畫面網頁 App 的儲存空間可能各自獨立，請各自操作；**不建議一開始就清除 Safari 全部網站資料**。
+`https://pipipopo7410.github.io/Bio-Class/refresh.html`
 
-注意：本 ZIP 不會直接改動 GitHub。建置後新式快取升級可由 Chromium 測試，但 Safari/iPad 實機仍須驗收。
+這是單獨的修復網址，**不會出現在首頁大卡片中**。它只嘗試重置入口網站的舊快取及註冊資訊，保留教材下載快取與紀錄；不建議清除整個 Safari 網站資料。對已加入主畫面的獨立 PWA，若與 Safari 的儲存區隔離，必須在相同的 PWA 環境內操作修復。
+
+## 部署
+解壓縮 ZIP，將內容完整覆蓋到 `pipipopo7410/Bio-Class` 的本機儲存庫根目錄，使用 GitHub Desktop Commit → Push，並確認 `Build offline classroom` 成功。此壓縮包不會直接修改 GitHub。
+
+## 測試
+- 以 `tests/test_portal_migration.py` 驗證 13 個單元、灰色 PK、養分次選單與更新按鈕順序。
+- 使用 `node --check app.js`、`node --check sw.js` 驗證語法。
+- 單檔測試 HTML 主要用於版面預覽；真正 SW 更新必須部署後以 iPad 實測。
 
 ---
 
