@@ -20,8 +20,82 @@ import urllib.request
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
-SOURCES = json.loads((BASE / 'scripts' / 'sources.json').read_text(encoding='utf-8'))
-OWNER = SOURCES['owner']
+# apps.json is the ONLY catalogue maintainers need to edit when adding a lesson.
+# Builder, offline mirror and embedded no-network fallback all derive from it.
+CONFIG = json.loads((BASE / 'apps.json').read_text(encoding='utf-8'))
+OWNER = os.environ.get('GITHUB_REPOSITORY', 'pipipopo7410/Bio-Class').split('/')[0]
+
+
+def derive_sources(config: dict) -> list[dict]:
+    """Discover first-party GitHub Pages modules recursively; de-duplicate shared sites.
+
+    Excludes external pages, ignores category headings, and supports optional
+    offline:false, offlineRepo, offlineModuleId, offlineMaxBytes on the same entry.
+    New leaf lessons require NO change to Python or a separate sources.json.
+    """
+    if not isinstance(config.get('topics'), list) or not isinstance(config.get('version'), str):
+        raise ValueError('apps.json 必須包含 version 字串及 topics 陣列')
+    all_ids = set()
+    modules = {}
+    def walk(items, parent_name=''):
+        if not isinstance(items, list):
+            raise ValueError('children 必須是陣列')
+        for entry in items:
+            if not isinstance(entry, dict):
+                raise ValueError('單元內容必須是物件')
+            eid, name = entry.get('id'), entry.get('name')
+            if not isinstance(eid, str) or not re.fullmatch(r'[a-zA-Z0-9_-]+', eid):
+                raise ValueError(f'不合法的單元 id: {eid!r}')
+            if eid in all_ids:
+                raise ValueError(f'重複的單元 id: {eid}')
+            all_ids.add(eid)
+            if not isinstance(name, str) or not name.strip():
+                raise ValueError(f'{eid} 缺少顯示名稱')
+            if 'children' in entry:
+                walk(entry['children'], name)
+                continue
+            url = entry.get('url')
+            if not isinstance(url, str):
+                raise ValueError(f'{eid} 缺少網址')
+            parsed = urllib.parse.urlsplit(url)
+            if parsed.scheme != 'https' or not parsed.netloc:
+                raise ValueError(f'{eid} 需使用 https 網址')
+            if entry.get('external') is True or entry.get('offline') is False:
+                continue
+            if parsed.hostname != f'{OWNER}.github.io':
+                # Non-owned links can be shown in the portal but aren't cloned.
+                continue
+            segments = [x for x in parsed.path.split('/') if x]
+            if not segments:
+                continue
+            repo = entry.get('offlineRepo', segments[0])
+            if not isinstance(repo, str) or not re.fullmatch(r'[A-Za-z0-9._-]+', repo):
+                raise ValueError(f'{eid} 的 offlineRepo 不合法')
+            special = entry.get('entry') or {}
+            # Taxonomy's 4 buttons share one deployable GitHub repository.
+            alias = 'taxonomy' if special.get('type') == 'taxonomy' else eid
+            mid = entry.get('offlineModuleId', alias)
+            if not isinstance(mid, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', mid):
+                raise ValueError(f'{eid} 的 offlineModuleId 不合法')
+            max_bytes = entry.get('offlineMaxBytes')
+            if max_bytes is not None and (type(max_bytes) is not int or max_bytes <= 0):
+                raise ValueError(f'{eid} 的 offlineMaxBytes 必須是正整數')
+            prior = modules.get(mid)
+            if prior:
+                if prior['repo'] != repo:
+                    raise ValueError(f'離線單元 {mid} 對應不同儲存庫')
+                continue
+            source = {'id': mid, 'repo':repo, 'name':parent_name if mid=='taxonomy' else name}
+            if max_bytes is not None:
+                source['maxBytes'] = max_bytes
+            modules[mid] = source
+    walk(config['topics'])
+    if not modules:
+        raise ValueError('apps.json 沒有任何可建置的自製教材')
+    return list(modules.values())
+
+
+SOURCES = derive_sources(CONFIG)
 # Only publicly hosted, versioned front-end static libraries may be vendored here.
 ALLOW_CDNS = {'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'unpkg.com', 'cdn.tailwindcss.com'}
 EXCLUDE_DIRS = {'.git', '.github', 'node_modules', '.next', '.cache', '__pycache__', 'coverage', '.vercel'}
@@ -32,7 +106,7 @@ EXTERNAL_RE = re.compile(r'(?:(?:https?:)?//)([^\s\'\"<>`\\)]+)', re.I)
 MAX_DOWNLOAD = 24 * 1024 * 1024
 SITE_FILES = ['index.html','style.css','app.js','apps.json','taxonomy.html', 'sw.js',
               'manifest.webmanifest','home-button.js','offline.html','offline.js',
-              'offline.css','refresh.html','README.md','完整交接說明.md']
+              'offline.css','refresh.html','portal-version.json','README.md','完整交接說明.md']
 
 
 def sha256_file(p: Path) -> str:
@@ -175,6 +249,30 @@ def audit_externals(mod_dir: Path, site_prefix: str) -> list[str]:
 
 
 
+def ensure_home_button(module_path: Path) -> int:
+    """Attach the shared floating home button to locally mirrored 3D HTML pages."""
+    shutil.copy2(BASE/'home-button.js', module_path/'home-button.js')
+    changed=0
+    for page in module_path.rglob('*.html'):
+        if page.stat().st_size>8_000_000:
+            continue
+        try:
+            body=page.read_text(encoding='utf-8')
+        except UnicodeDecodeError:
+            continue
+        # Original site may already load its own home-button.js.
+        if re.search(r'<script[^>]+src\s*=\s*[\"\'][^\"\']*home-button\.js',body,re.I):
+            continue
+        if not re.search(r'</body\s*>',body,re.I):
+            continue
+        rel=os.path.relpath(module_path/'home-button.js',page.parent).replace('\\','/')
+        tag=f'<script src="./{rel}" defer></script>\n' if not rel.startswith('.') else f'<script src="{rel}" defer></script>\n'
+        body=re.sub(r'</body\s*>',lambda m:tag+m.group(0),body,count=1,flags=re.I)
+        page.write_text(body,encoding='utf-8')
+        changed+=1
+    return changed
+
+
 def file_info(mod_dir: Path, out: Path) -> list[dict]:
     files=[]
     for p in sorted(mod_dir.rglob('*')):
@@ -200,10 +298,10 @@ def main():
             shutil.copy2(BASE/f,out/f)
     shutil.copytree(BASE/'assets',out/'assets',dirs_exist_ok=True)
     (out/'.nojekyll').write_text('',encoding='utf-8')
-    manifest={'schema':1,'buildReady':True,'siteVersion':'5.2.2', 'modules':[],
+    manifest={'schema':1,'buildReady':True,'siteVersion':CONFIG['version'], 'modules':[],
               'generatedAt':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())}
     with tempfile.TemporaryDirectory(prefix='gg-repos-') as tmp:
-      for source in SOURCES['modules']:
+      for source in SOURCES:
         mid=source['id']; repo=source['repo']; name=source['name']
         result={'id':mid,'name':name,'repository':repo,'status':'unavailable',
                 'version':None,'files':[],'totalBytes':0,'warnings':[],'externals':[]}
@@ -213,8 +311,17 @@ def main():
             src=root_dir(clone)
             dest=out/'apps'/mid
             warnings=copy_source(src,dest)
+            # New 3D sites are optional offline candidates, not mandatory for online navigation.
+            # Avoid a single oversized model breaking the whole GitHub Pages deployment.
+            max_bytes=source.get('maxBytes')
+            if max_bytes is not None:
+                copied_bytes=sum(p.stat().st_size for p in dest.rglob('*') if p.is_file())
+                if copied_bytes>int(max_bytes):
+                    raise RuntimeError(f'3D 教材超過離線鏡像上限 ({copied_bytes/1e6:.1f} MB)；線上連結仍可使用')
             vendored, failures=vendor_static_urls(dest,OWNER,repo,mid,args.site_prefix,not args.no_vendor)
             rewritten=rewrite_self_references(dest,repo,mid,args.site_prefix)
+            attached=ensure_home_button(dest)
+            if attached: warnings.append(f'鏡像版新增返回首頁按鈕：{attached} 個 HTML 頁面；原站需自行加入')
             external=audit_externals(dest,args.site_prefix)
             files=file_info(dest,out)
             if not any(x['path']==f'apps/{mid}/index.html' for x in files):
@@ -232,8 +339,34 @@ def main():
         manifest['modules'].append(result)
     (out/'offline-catalog.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
     (out/'offline-build-report.md').write_text(render_report(manifest),encoding='utf-8')
+    # Stable deployment ID: changes when the portal commit or any mirrored lesson
+    # content actually changes. Weekly scheduled builds without changes do NOT
+    # unnecessarily force 30 school iPads to refresh.
+    sha = re.sub(r'[^a-fA-F0-9]', '', os.environ.get('GITHUB_SHA',''))[:12] or 'local'
+    modules_digest = [{'id':m['id'],'version':m.get('version'),'status':m['status']}
+                      for m in manifest['modules']]
+    revision_seed = json.dumps({'portalCommit':sha,'modules':modules_digest}, sort_keys=True, separators=(',',':'))
+    fingerprint=hashlib.sha256(revision_seed.encode('utf-8')).hexdigest()[:12]
+    build_id=f'{sha}-{fingerprint}'
+    for fname in ('app.js','sw.js','index.html'):
+        path=out/fname
+        body=path.read_text('utf-8')
+        if '__GG_BUILD_ID__' not in body:
+            raise RuntimeError(f'版本標記遺失: {fname}')
+        body=body.replace('__GG_BUILD_ID__',build_id)
+        if fname == 'app.js':
+            if '__GG_FALLBACK_CATALOG__' not in body or '__GG_PORTAL_VERSION__' not in body:
+                raise RuntimeError('app.js 缺少清單或版本的建置佔位符')
+            fallback=json.dumps(CONFIG,ensure_ascii=False,separators=(',',':'))
+            body=body.replace('__GG_FALLBACK_CATALOG__',fallback).replace('__GG_PORTAL_VERSION__',CONFIG['version'])
+        path.write_text(body,encoding='utf-8')
+    (out/'portal-version.json').write_text(json.dumps({
+        'version':CONFIG['version'],'buildId':build_id,'commit':sha,
+        'generatedAt':time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime())
+    },ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
     candidates=sum(x['status']=='candidate' for x in manifest['modules'])
-    print(f'Build finished; copied {candidates}/12 modules. This is NOT offline certification.')
+    print(f'Build finished; copied {candidates}/{len(SOURCES)} modules. This is NOT offline certification.')
     # If all source repositories failed to download, publish nothing that would mislead pupils.
     if candidates==0 and not args.fixture:
         raise RuntimeError('所有教材下載失敗；停止部署，避免覆蓋目前可用的網站')
