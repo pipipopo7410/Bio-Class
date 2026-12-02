@@ -1,8 +1,8 @@
 'use strict';
-// v5.3.7: every Pages build stamps this file so Safari can detect a new Service Worker.
+// v5.3.9: every Pages build stamps this file so Safari can detect a new Service Worker.
 // The Service Worker scope remains Bio-Class; original lesson repositories are never intercepted.
 const BUILD_ID='__GG_BUILD_ID__';
-const SHELL='gg-room-shell-v5.3.7-'+BUILD_ID;
+const SHELL='gg-room-shell-v5.3.9-'+BUILD_ID;
 const META='gg-room-offline-meta-v1';
 const CACHE_PREFIX='gg-module-v1-';
 const ROOT=new URL('./',self.location.href);
@@ -16,28 +16,29 @@ const networkFirstPaths=new Set(['/', '/index.html', '/app.js', '/style.css', '/
   '/offline.html', '/offline.js', '/offline.css', '/offline-catalog.json', '/taxonomy.html', '/portal-version.json'].map(p=>p==='/'?ROOT.pathname:ROOT.pathname.replace(/\/$/,'')+p));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(SHELL);
- await cache.addAll(CORE);
+ await cache.addAll(CORE.map(path=>new Request(new URL(path,ROOT),{cache:'reload'})));
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  const keys=await caches.keys();
- const legacyShell=keys.some(k=>k.startsWith('gg-room-shell-')&&!k.startsWith('gg-room-shell-v5.3.7-'));
+ // Keep offline lessons and their saved download states untouched.
  await Promise.all(keys.filter(k=>(k.startsWith('gg-room-shell-')&&k!==SHELL)||k.startsWith('gg-classroom-v')).map(k=>caches.delete(k)));
- // Never remove gg-module-v1-* or gg-room-offline-meta-v1: these contain downloaded lessons.
  await self.clients.claim();
- // One-time migration from the legacy cache-first worker: refresh only a visible,
- // idle homepage if supported. Never navigate a lesson or a submenu.
- if(legacyShell){
-  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
-  await Promise.all(windows.map(async client=>{
-   try{
-    const u=new URL(client.url);
-    if(u.origin===ROOT.origin&&(u.pathname===ROOT.pathname||u.pathname===ROOT.pathname+'index.html')&&!u.hash&&client.visibilityState==='visible'&&typeof client.navigate==='function'){
-     await client.navigate(client.url);
-    }
-   }catch(_err){}
-  }));
- }
+ // Updating the SW alone doesn't replace a v4 document already displayed on an iPad.
+ // Navigation requests from an actively shown homepage can be refreshed safely.
+ // Use a query that also bypasses v4's exact-URL, cache-first fetch rule.
+ const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+ await Promise.all(windows.map(async client=>{
+  try{
+   const u=new URL(client.url);
+   const isHome=u.origin===ROOT.origin&&(u.pathname===ROOT.pathname||u.pathname===ROOT.pathname+'index.html');
+   if(isHome&&!u.hash&&client.visibilityState==='visible'&&typeof client.navigate==='function'){
+    const fresh=new URL('./',ROOT);
+    fresh.searchParams.set('sw_update',BUILD_ID);
+    await client.navigate(fresh.href);
+   }
+  }catch(_err){/* iPad Safari may disallow automatic navigation; recovery tile remains available. */}
+ }));
 })()));
 async function activeVersion(id){
  try{

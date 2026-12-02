@@ -1,3 +1,21 @@
+# Bio-Class v5.3.9｜舊版 iPad 畫面不同步修復（2026-12-02）
+
+## 為什麼平板看到「0/2 已驗證」？
+該字串來自 **v4** 的 `hub-v4.js`，舊 Service Worker 的離線「快取優先」造成老版 `index.html`/JS 持續顯示，但 `apps.json` 仍向網路抓新版，所以可見新的「雙人 PK」卻呈現彩色且沒有右上角的版本檢查按鈕。
+
+## v5.3.9 修正
+- `apps.json` 暫時加入「更新入口網站」修復卡片，讓 **v4 舊首頁也能直接點進去更新**。`app.js` 會將其隱藏，因此 **新版首頁正式卡片數仍是 13 張**。不要刪掉此特殊來源項目，否則舊 iPad 失去內建修復入口。
+- `refresh.html` 會先確認網路和已部署版本，再只解除 Bio-Class 範圍的 Service Worker，移除包含入口首頁的 `gg-room-shell-*` 舊快取；**保留** `gg-module-v1-*` 教材下載與 `gg-room-offline-meta-v1` 進度資料。重新前往帶版本參數的首頁，避開 v4 快取優先策略。離線時不清除。
+- 新版 GitHub Actions 為 `index.html`、`app.js`、`style.css` 的連結加入相同建置識別，防止同一頁出現不同版本的 JS / CSS。Service Worker 啟用時只刷新正在前景且位於首頁的頁面，避免中斷課程。版本查詢仍然只「進站一次＋手動按鈕」。
+- 原有 13 張卡片順序、養分二層、PK 灰色、兩個外部站、16 個離線教材來源等維持不變。
+
+## 平板更新操作
+GitHub Desktop 完整上傳、Commit、Push，確認 Actions 已部署成功。舊版 iPad 連上 Wi-Fi，開啟原本的入口網。如果看到「更新入口網站」，點選它，修復頁會自動更新並返回新版首頁。即使沒有修復卡片，也能在 **舊版入口網站的同一個瀏覽器／主畫面 App 內**開啟 `https://pipipopo7410.github.io/Bio-Class/refresh.html`。Safari 分頁和主畫面網頁 App 的儲存空間可能各自獨立，請各自操作；**不建議一開始就清除 Safari 全部網站資料**。
+
+注意：本 ZIP 不會直接改動 GitHub。建置後新式快取升級可由 Chromium 測試，但 Safari/iPad 實機仍須驗收。
+
+---
+
 # v5.3.4｜內部教材同分頁（2026-11-30）
 
 在已驗收的 v5.3.3 基礎上，只明確指定「所有教師自製教材（包含捉放法）」使用目前分頁開啟（`target="_self"`），維持兩個外部資源「3D 人體、3D 細胞」新分頁（`target="_blank"`）。

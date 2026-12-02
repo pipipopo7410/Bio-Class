@@ -1,7 +1,12 @@
 {
-  "version": "5.3.8",
+  "version": "5.3.9",
   "title": "剛剛の數位小教室",
   "topics": [
+    {
+      "id": "portal-upgrade",
+      "name": "更新入口網站",
+      "url": "https://pipipopo7410.github.io/Bio-Class/refresh.html"
+    },
     {
       "id": "plant",
       "name": "植物",
