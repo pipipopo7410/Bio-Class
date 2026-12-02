@@ -1,8 +1,8 @@
 'use strict';
-// v5.3.11: every Pages build stamps this file so Safari can detect a new Service Worker.
+// Build-stamped: every Pages build stamps this file so Safari can detect a new Service Worker.
 // The Service Worker scope remains Bio-Class; original lesson repositories are never intercepted.
 const BUILD_ID='__GG_BUILD_ID__';
-const SHELL='gg-room-shell-v5.3.11-'+BUILD_ID;
+const SHELL='gg-room-shell-'+BUILD_ID;
 const META='gg-room-offline-meta-v1';
 const CACHE_PREFIX='gg-module-v1-';
 const ROOT=new URL('./',self.location.href);

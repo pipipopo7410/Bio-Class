@@ -1,8 +1,7 @@
 {
   "schema": 1,
   "buildReady": false,
-  "siteVersion": "5.3.8",
-  "generatedAt": null,
+  "siteVersion": "5.3.12",
   "modules": [],
-  "note": "尚未經 GitHub Actions 整合公開教材。請將 Pages 設定為 GitHub Actions，再執行 Build offline classroom。"
+  "note": "來源預覽；部署時從 apps.json 重新建置"
 }

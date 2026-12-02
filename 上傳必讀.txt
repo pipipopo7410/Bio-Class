@@ -1,23 +1,14 @@
-剛剛の數位小教室｜Bio-Class 完整網站 v5.2.3
+Bio-Class v5.3.12：請解壓縮後整包覆蓋，不要只上傳根目錄檔案！
 
-本包已包含：
-- 首頁、九個主題入口、第二層選單
-- 蝴蝶及海龜 Logo、App 圖示
-- 離線下載介面與 Service Worker
-- .github/workflows/build-offline.yml
-- scripts/build_offline.py
-- scripts/sources.json
+建議使用 GitHub Desktop → Bio-Class → Show in Explorer → 複製 ZIP 內全部檔案與資料夾覆蓋 → Commit → Push。
 
-重要：GitHub 網頁不能直接把 ZIP 當網站部署。
-建議使用 GitHub Desktop：
-1. 安裝並開啟 GitHub Desktop，登入 GitHub。
-2. File > Clone repository > pipipopo7410/Bio-Class。
-3. Repository > Show in Explorer，打開本機 Bio-Class 資料夾。
-4. 解壓縮此 ZIP，把『裡面的全部檔案和資料夾』複製到 Bio-Class 資料夾根目錄，選擇覆蓋同名檔案。
-5. 回 GitHub Desktop，填寫 Summary（例如 v5.2.3 完整更新），按 Commit to main。
-6. 按 Push origin。
-7. GitHub > Actions 確認 Build offline classroom 的執行結果。
+必須包含：
+ .github/workflows/build-offline.yml
+ scripts/build_offline.py
+ apps.json
+ index.html、app.js、style.css、sw.js 等全部網站檔案
 
-本包確認缺少的 scripts/build_offline.py 已包含。
-但真正 12 個網站是否全部整合成功，仍需 GitHub Actions 執行後才能確定。
-請勿把 ZIP 本身直接放到 GitHub 的檔案列表。
+上傳後確認 GitHub Actions build 和 deploy 均成功。
+未來新增單元只更新 apps.json 的一筆資料，建置程式會自動找出新教材與版本。
+
+注意：若使用 GitHub 網頁上傳時只看到根目錄檔案，可能漏傳隱藏子資料夾，請改用 GitHub Desktop。

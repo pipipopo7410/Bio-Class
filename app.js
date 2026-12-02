@@ -9,8 +9,8 @@ let cachedModules=new Set();
 const SITE_ROOT=new URL('./',location.href);
 // Filled by GitHub Actions build with a unique deployment revision.
 const PORTAL_BUILD_ID='__GG_BUILD_ID__';
-const PORTAL_VERSION='5.3.11';
-const fallbackData={"version":"5.3.11","title":"剛剛の數位小教室","topics":[{"id":"plant","name":"植物","children":[{"id":"plant-classification","name":"分類","url":"https://pipipopo7410.github.io/Plant-Classification/"},{"id":"plant-physiology","name":"運輸與光合","url":"https://pipipopo7410.github.io/Plant-2-Physiology/"},{"id":"plant-reproduction","name":"生殖與遺傳","url":"https://pipipopo7410.github.io/Plant-Reproduction/"}]},{"id":"nutrition","name":"養分","children":[{"id":"digestion-simulator","name":"人體消化","url":"https://pipipopo7410.github.io/Digestion-Simulator/"},{"id":"enzyme","name":"酵素","url":"https://pipipopo7410.github.io/Enzyme-PhET/"}]},{"id":"circulation","name":"循環","children":[{"id":"circulation-2d","name":"2D 血液循環","url":"https://pipipopo7410.github.io/Circulation-2D/"},{"id":"circulation-3d-new","name":"3D 血液循環","url":"https://pipipopo7410.github.io/Circulation-3D/"}]},{"id":"nervous-topic","name":"神經","children":[{"id":"nervous","name":"字卡","url":"https://pipipopo7410.github.io/Nervous-WordCards/"},{"id":"nervous-3d","name":"3D","url":"https://pipipopo7410.github.io/Nervous-3D/"}]},{"id":"glucose","name":"血糖","url":"https://pipipopo7410.github.io/Glucose-WordCards/"},{"id":"ammonia","name":"排氨","url":"https://pipipopo7410.github.io/Ammonia-WordCards/"},{"id":"reproduction","name":"生殖","url":"https://pipipopo7410.github.io/Chromosome-Counting/"},{"id":"genetics","name":"遺傳","url":"https://pipipopo7410.github.io/Genetics-Monsters/"},{"id":"taxonomy","name":"分類","children":[{"id":"taxonomy-1","name":"整體複習","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":1},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage1.html"]},{"id":"taxonomy-2","name":"單一生物特徵","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":2},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage2.html"]},{"id":"taxonomy-3","name":"分類判斷","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":3},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage3.html"]},{"id":"taxonomy-4","name":"檢索表練習","url":"https://pipipopo7410.github.io/Taxonomy-Key/","entry":{"type":"taxonomy","stage":4},"checkFiles":["https://pipipopo7410.github.io/Taxonomy-Key/stage4.html"]}]},{"id":"ecology-mark-recapture","name":"捉放法","url":"https://pipipopo7410.github.io/Ecology-MarkRecapture/"},{"id":"bio-pk","name":"雙人 PK","url":"https://pipipopo7410.github.io/Bio-PK/","style":"gray"},{"id":"external-human-atlas","name":"3D 人體","url":"https://human-atlas-2s7.pages.dev/","external":true,"credit":"undergravity","repo":"https://github.com/undergravity/human-atlas"},{"id":"external-bioscape","name":"3D 細胞","url":"https://sldyns.github.io/bioscape/#/","external":true,"credit":"Kun Qian（錢坤）","repo":"https://github.com/sldyns/bioscape"}]};
+const PORTAL_VERSION='__GG_PORTAL_VERSION__';
+const fallbackData=__GG_FALLBACK_CATALOG__;
 function isSafeUrl(x){try{const u=new URL(x,location.href);return u.protocol==='https:'||u.protocol==='http:';}catch{return false;}}
 function normalize(list){
   if(!Array.isArray(list))throw new Error('單元格式錯誤');
@@ -163,7 +163,7 @@ dialog.addEventListener('click',e=>{if(e.target===dialog){dialog.close();applyPe
 })();
 
 
-// v5.3.8: check the deployed build once on page entry, or on explicit user request.
+// One probe per page entry: check the deployed build once on page entry, or on explicit user request.
 // Never poll periodically, check on focus/online, or erase offline lesson data.
 const updateCheckButton=$('update-check');
 const updateStatus=$('update-status');
