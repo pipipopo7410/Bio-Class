@@ -1,5 +1,5 @@
 {
-  "version": "5.3.7",
+  "version": "5.3.8",
   "title": "剛剛の數位小教室",
   "topics": [
     {
@@ -24,9 +24,20 @@
       ]
     },
     {
-      "id": "enzyme",
-      "name": "酵素",
-      "url": "https://pipipopo7410.github.io/Enzyme-PhET/"
+      "id": "nutrition",
+      "name": "養分",
+      "children": [
+        {
+          "id": "digestion-simulator",
+          "name": "人體消化",
+          "url": "https://pipipopo7410.github.io/Digestion-Simulator/"
+        },
+        {
+          "id": "enzyme",
+          "name": "酵素",
+          "url": "https://pipipopo7410.github.io/Enzyme-PhET/"
+        }
+      ]
     },
     {
       "id": "circulation",
@@ -138,6 +149,12 @@
       "id": "ecology-mark-recapture",
       "name": "捉放法",
       "url": "https://pipipopo7410.github.io/Ecology-MarkRecapture/"
+    },
+    {
+      "id": "bio-pk",
+      "name": "雙人 PK",
+      "url": "https://pipipopo7410.github.io/Bio-PK/",
+      "style": "gray"
     },
     {
       "id": "external-human-atlas",

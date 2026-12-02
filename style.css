@@ -122,3 +122,6 @@ html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none}
 .update-status{position:fixed;top:max(65px,calc(env(safe-area-inset-top) + 54px));right:max(10px,env(safe-area-inset-right));z-index:99;max-width:min(300px,80vw);padding:9px 14px;background:rgba(255,255,255,.97);border:1px solid #ded9e8;border-radius:14px;box-shadow:0 6px 22px #30273b26;color:#52617a;font-size:13px;font-weight:650;line-height:1.4;pointer-events:none;text-align:center}
 .update-status[hidden]{display:none}
 @media(max-width:650px){.header-actions{gap:5px}.update-check{width:37px;height:37px}.update-check svg{width:19px;height:19px}}
+
+/* v5.3.8: PK is our own lesson, displayed in the neutral gray family without an external-site badge. */
+.grid-stage .grid .tile-gray{color:#465065!important;background:linear-gradient(145deg,#f9f9fb 0%,#f1f2f5 57%,#e9ecf1 100%)!important;border:1px solid rgba(215,220,228,.92);box-shadow:0 5px 12px rgba(76,88,103,.06)}
