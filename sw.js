@@ -1,8 +1,8 @@
 'use strict';
-// v5.3.10: every Pages build stamps this file so Safari can detect a new Service Worker.
+// v5.3.11: every Pages build stamps this file so Safari can detect a new Service Worker.
 // The Service Worker scope remains Bio-Class; original lesson repositories are never intercepted.
 const BUILD_ID='__GG_BUILD_ID__';
-const SHELL='gg-room-shell-v5.3.10-'+BUILD_ID;
+const SHELL='gg-room-shell-v5.3.11-'+BUILD_ID;
 const META='gg-room-offline-meta-v1';
 const CACHE_PREFIX='gg-module-v1-';
 const ROOT=new URL('./',self.location.href);
@@ -70,7 +70,8 @@ self.addEventListener('fetch',event=>{
  if(url.searchParams.has('__gg_download')){event.respondWith(fetch(req));return;}
  // The version probe MUST go to the network, with an offline-only fallback.
  if(url.pathname===ROOT.pathname+'portal-version.json'){
-  event.respondWith(shellNetworkFirst(req,new URL('./portal-version.json',ROOT).href));return;
+  // Fresh network response required. A stale cache must never prove 'latest'.
+  event.respondWith(fetch(req,{cache:'no-store'}));return;
  }
  const appPart=url.pathname.slice((ROOT.pathname+'apps/').length);
  if(url.pathname.startsWith(ROOT.pathname+'apps/')&&appPart){

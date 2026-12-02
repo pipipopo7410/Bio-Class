@@ -1,0 +1,1 @@
+v5.3.11 版本查詢修復：根因為 GitHub 現行 build_offline.py 漏掉 portal-version.json 及版本戳記。請完整上傳 ZIP，包含 scripts 和 .github 資料夾。

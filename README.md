@@ -1,111 +1,30 @@
-# Bio-Class v5.3.10｜移除首頁「更新入口網站」大卡片（2026-12-02）
+# 剛剛の數位小教室 Bio-Class v5.3.11｜版本檢查修復
 
-## 介面修正
-- **首頁只有 13 張正式教材卡片**，完全移除 v5.3.9 暫時加入的「更新入口網站」卡片。
-- **檢查最新版**維持在右上角，以圓形箭頭圖示顯示，**緊鄰離線下載圖示左側**。點一下才額外檢查；每次進站仍自動檢查一次，沒有三分鐘輪詢。
-- **養分 → 人體消化／酵素**、**雙人 PK（灰色，兩個外部網站之前）**、其餘單元與離線教材設定均不變。
-- `app.js` 額外保留防呆：遇到舊版快取殘留的 `portal-upgrade` 仍不會顯示這張卡片。
+## 為何右上角出現「目前無法確認版本」？
 
-## 舊 iPad 看不到右上角圖示時
-如果舊版 PWA 的 `index.html` 仍被 v4 Service Worker 快取，它無法顯示新按鈕。請**先將新 ZIP 透過 GitHub Desktop 上傳並確認 GitHub Actions 已完成部署**，再於相同 Safari 瀏覽環境中開啟：
+已發現 GitHub main 分支上仍使用過期的 `scripts/build_offline.py` 與 `.github/workflows/build-offline.yml`：
+舊建置流程未將 `portal-version.json` 放進發布用 `_site/`，也未將 `__GG_BUILD_ID__` 換成真正的版本識別。
+因此首頁有更新按鈕，卻無法有效檢查版本；這不一定是 iPad 網路問題。
 
-`https://pipipopo7410.github.io/Bio-Class/refresh.html`
+## 本版修正
 
-這是單獨的修復網址，**不會出現在首頁大卡片中**。它只嘗試重置入口網站的舊快取及註冊資訊，保留教材下載快取與紀錄；不建議清除整個 Safari 網站資料。對已加入主畫面的獨立 PWA，若與 Safari 的儲存區隔離，必須在相同的 PWA 環境內操作修復。
+1. **完整的網站檔案一起更新**，尤其不得漏掉 `scripts/` 和隱藏資料夾 `.github/`。
+2. 建置流程自動產生 `portal-version.json` 與一致的 `buildId`。
+3. GitHub Actions 部署前新增檢查：版本檔缺失或版本未注入時中止部署。
+4. 手動檢查更新時，不再把 404 誤報成「請檢查網路」。
+5. 查詢版本必須成功連上網路，不用離線快取假裝確認是最新版。
+6. 保留 13 張卡片、灰色雙人 PK、養分次選單、右上角更新鍵、離線教材，及原有固定全畫面設計。
 
-## 部署
-解壓縮 ZIP，將內容完整覆蓋到 `pipipopo7410/Bio-Class` 的本機儲存庫根目錄，使用 GitHub Desktop Commit → Push，並確認 `Build offline classroom` 成功。此壓縮包不會直接修改 GitHub。
+## 上傳步驟（非常重要）
 
-## 測試
-- 以 `tests/test_portal_migration.py` 驗證 13 個單元、灰色 PK、養分次選單與更新按鈕順序。
-- 使用 `node --check app.js`、`node --check sw.js` 驗證語法。
-- 單檔測試 HTML 主要用於版面預覽；真正 SW 更新必須部署後以 iPad 實測。
+解壓 ZIP，選取 ZIP 內**所有檔案及資料夾**，覆蓋本機 `Bio-Class` 儲存庫根目錄。
+特別確認 `scripts/build_offline.py` 和 `.github/workflows/build-offline.yml` 已被覆蓋。
+在 GitHub Desktop 的 Changes 畫面，應看到 `scripts/build_offline.py` 及 `.github/workflows/build-offline.yml` 有變動。
+Commit、Push，等 GitHub Actions `Build offline classroom` 的 build 和 deploy 均成功，再於 Safari 重新開啟入口。
 
----
+如 iPad 仍殘留舊版畫面，可透過 `https://pipipopo7410.github.io/Bio-Class/refresh.html` 修復入口快取；不必清除整個 github.io 的網站資料。
 
-# v5.3.4｜內部教材同分頁（2026-11-30）
+## 測試範圍
 
-在已驗收的 v5.3.3 基礎上，只明確指定「所有教師自製教材（包含捉放法）」使用目前分頁開啟（`target="_self"`），維持兩個外部資源「3D 人體、3D 細胞」新分頁（`target="_blank"`）。
-
-提醒：**v5.3.3 原始程式其實已是內部教材同分頁連結**。若在 ChatGPT 的單檔 HTML 預覽中點擊連結，瀏覽器或預覽平台仍可能以新分頁打開外部網站；此行為不是入口網站的 `target` 所控制。應以正式 GitHub Pages 頁面驗收。
-
-正式 Bio-Class 的「捉放法」優先使用 `./apps/ecology-mark-recapture/index.html` 同站鏡像路徑（需 GitHub Actions 成功建置）；獨立 HTML 測試檔仍連至原始網站。僅更新 `app.js`、`apps.json`、`sw.js` 的版本與開啟方式註記，其餘 PWA、離線教材、次選單與版面保留。
-
----
-
-# v5.3.3｜新增捉放法（2026-11-30）
-
-在 v5.3.2 基礎上新增首頁「捉放法」，加入 `Ecology-MarkRecapture` 為可下載的自製教材候選；舊九個主題與兩個外部網站維持不變。保留原 PWA、離線快取與浮動返回鍵。
-
----
-
-# v5.3.1｜首頁新增 2 個外部連結（2026-11-22）
-
-本包以本對話的 **v5.3 定稿位置正式包**為基底（未採用 v5.4／v5.5）。
-首頁目前有 11 張卡片：前九張完全沿用原順序及色碼；最後兩張為「3D 人體」「3D 細胞」，採淺灰色、開啟原作者網站新分頁，**不加入離線教材**。依先前視覺決定，首頁只保留蝴蝶、移除海龜顯示。
-離線建置來源仍是原本 12 個教材；其他安裝、下載、子選單程式均保持原樣。
-
-> 下方為舊版本的建置背景說明，若版本資訊衝突，以上方 v5.3.1 說明為準。
-
----
-
-# 剛剛の數位小教室｜Bio-Class v5.2.2 修復包
-
-這份檔案是專門對應你的實際 GitHub 儲存庫：`pipipopo7410/Bio-Class`。
-
-## 這次修正
-
-- 保留你定稿的首頁、9 主題、12 網站連結、蝴蝶與海龜 Logo、App Icon。
-- `refresh.html` 會依目前網址判斷網站作用範圍，不再硬寫 `/biology-hub/`。
-- `sw.js` 只讀取本版入口網站快取，避免誤讀其他舊版快取；舊的入口網站快取會清除，但**不會主動刪除 `gg-module-v1-*` 已下載教材快取與 `gg-room-offline-meta-v1`**。
-- `scripts/build_offline.py` 自動使用現在儲存庫名稱，且本機預設為 `Bio-Class`。
-- `home-button.js` 中示範的返回首頁目標改為 `Bio-Class`。
-
-## 上傳（重要）
-
-1. 前往 `https://github.com/pipipopo7410/Bio-Class`，先備份現有版本。
-2. 解壓縮本 ZIP，**上傳其中的檔案與資料夾，不是 ZIP 本身**。所有檔案都要放在儲存庫根目錄。
-3. 尤其確認以下三個資料夾存在：
-   - `.github/workflows/build-offline.yml`（隱藏資料夾，容易漏傳）
-   - `scripts/build_offline.py` 與 `scripts/sources.json`
-   - `assets/` 中的圖片與圖示
-4. GitHub → Actions，理應看到 `Build offline classroom` 工作流程。手動執行一次，確認兩個工作 Job 都綠色。
-5. 開啟 `https://pipipopo7410.github.io/Bio-Class/refresh.html`，點更新按鈕。
-6. 再開 `https://pipipopo7410.github.io/Bio-Class/`，檢查新版標題、Logo。
-
-## 先做無痕測試，排除網站網址不一致
-
-開新無痕視窗，直接輸入 `https://pipipopo7410.github.io/Bio-Class/`。如果這裡顯示新版，但你原本瀏覽器畫面是舊版，應優先用 refresh.html 處理快取。
-
-## 安全提醒
-
-- 完整離線操作尚未經過全部 12 個教材的 iPad 斷網驗收。
-- 不要使用「清除所有網站資料」當作第一步，因為可能清掉其他網頁的學習紀錄和已下載教材。
-- 如 GitHub Actions 顯示紅色叉叉，停止反覆上傳，改看 Actions 的錯誤訊息。
-
-
-## v5.3.6 入口網站自動更新（歷史記錄；v5.3.7 已調整檢查頻率）
-
-- GitHub Actions 每次正式部署都會依入口網站 commit 與教材鏡像內容產生 `portal-version.json` 的 `buildId`，並將它寫入部署的 `app.js` 與 `sw.js`。日後新增教材只需照原流程更新 GitHub，不必手動調版本號；沒有實質變更的排程建置也不會讓 30 台 iPad 無故刷新。
-- v5.3.6 當時：每次開啟、恢復顯示／連線、每 3 分鐘檢查；**v5.3.7 起取消多餘輪詢，僅進站一次＋手動檢查**。
-- 若在首頁且未開啟安裝教學，發現新版會自動重新載入；若正在次選單或對話框，等返回首頁才更新。**不會自動中斷已開啟的教材**。
-- 入口網站的 HTML/JS/CSS 採「連網優先／離線回退快取」，教材下載仍使用原有 `gg-module-v1-*`，不主動清除教材或離線紀錄。
-- 首次從 v5.3.5 舊版 Service Worker 過渡時，瀏覽器可能需要重新開啟網站或手動重整一次才能啟用新監控；新機制不能保證離線 iPad 自動得到新版。
-- 請先在一台 iPad 測試上線與斷網，確認後再更新其他設備。
-
-
-## v5.3.7｜進站檢查一次＋手動檢查（2026-11-30）
-
-- 已取消 v5.3.6 的「每 3 分鐘」輪詢，不再因為恢復連網、分頁重新取得焦點、Service Worker controllerchange 而額外查詢版本。
-- **進站一次**：入口首頁每次正常載入，連網時僅發出一次 `portal-version.json` 檢查請求。
-- **手動檢查**：右上角圓箭頭仍可隨時按一下檢查，無網路會提示離線，不刪除快取。
-- 若發現新版，僅在首頁閒置狀態自動刷新；若正在次選單、安裝說明視窗或不在前景，先保留更新，等回到首頁才套用。
-- 沒有調整首頁 12 張卡片、連結、第二層選單、版面、外部新分頁、教材離線清單及教材快取名稱；不會主動重新下載所有離線教材。
-- 注意：瀏覽器的 Service Worker 更新生命週期仍可能自行發生少量背景網路請求，本版取消的是入口網站額外的定時版本查詢。
-
-
-## v5.3.8 養分與雙人 PK 整合（2026-12-02）
-- 「酵素」首頁卡片改為「養分」，次選單含「人體消化」「酵素」。
-- 新增「雙人 PK」灰色內部教材卡片，置於兩張灰色外部網站卡片之前；開啟方式為同分頁。
-- 離線來源清單增加 Digestion-Simulator 與 Bio-PK（共 16 項候選）；是否能離線由 GitHub Actions 建置報告確認。
-- 延續 v5.3.7 省流量版本檢查策略：進站一次＋手動按鈕。
+程式語法、完整打包、離線 fixture 建置、版本檔產出、識別一致性、13 張首頁卡片及 16 個單元候選項。
+iPad 實機仍須部署後驗收。
