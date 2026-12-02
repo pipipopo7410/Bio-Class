@@ -1,5 +1,5 @@
 {
-  "version": "5.3.12",
+  "version": "5.3.13",
   "buildId": "source-preview",
   "note": "GitHub Actions 部署時由 apps.json 自動產生正式版本識別"
 }

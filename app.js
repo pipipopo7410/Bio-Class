@@ -213,7 +213,7 @@ async function checkPortalVersion(manual=false){
   }
   if(!navigator.onLine){if(manual)showUpdateStatus('目前離線，繼續使用已下載版本');return;}
   // A raw, unprocessed build token means Pages was published without the correct builder.
-  if(PORTAL_BUILD_ID==='__GG_BUILD_ID__'){
+  if(PORTAL_BUILD_ID.startsWith('__GG_'+'BUILD_ID__')){
    if(manual)showUpdateStatus('版本建置未完成，請確認 GitHub Actions');
    return;
   }
