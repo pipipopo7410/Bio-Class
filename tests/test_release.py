@@ -12,7 +12,7 @@ from scripts.build_offline import CONFIG, SOURCES, derive_sources
 
 def test():
     ids = [m['id'] for m in SOURCES]
-    assert len(CONFIG['topics']) >= 13
+    assert len(CONFIG['topics']) == len({t['id'] for t in CONFIG['topics']})  # unique home IDs
     assert len(ids) >= 16 and len(set(ids)) == len(ids), ids
     assert ids.count('taxonomy') == 1
     assert set(['bio-pk','digestion-simulator','nervous-3d','circulation-3d-new','ecology-mark-recapture']).issubset(ids)
@@ -22,6 +22,23 @@ def test():
     assert CONFIG['topics'][position['bio-pk']]['style'] == 'gray'
     nutrition=CONFIG['topics'][position['nutrition']]
     assert [x['name'] for x in nutrition['children']] == ['人體消化', '酵素']
+    digestion=next(x for x in nutrition['children'] if x['id']=='digestion-simulator')
+    assert digestion['url']=='https://pipipopo7410.github.io/Digestion-Simulator/'
+    # 合併首頁卡片時，不得繼續用舊的固定卡片數量阻止 GitHub Pages 部署。
+    assert 'homeostasis' in position
+    assert 'glucose' not in position and 'ammonia' not in position
+    homeostasis=CONFIG['topics'][position['homeostasis']]
+    assert homeostasis['name']=='恆定'
+    assert [(x['id'],x['name']) for x in homeostasis['children']]==[('glucose','血糖'),('ammonia','排氨')]
+    assert [x['url'] for x in homeostasis['children']]==[
+        'https://pipipopo7410.github.io/Glucose-WordCards/',
+        'https://pipipopo7410.github.io/Ammonia-WordCards/']
+    nervous=CONFIG['topics'][position['nervous-topic']]
+    assert [x['name'] for x in nervous['children']]==['字卡','3D','小活動']
+    assert [x['id'] for x in nervous['children'][2]['children']]==[
+        'hearing-frequency','reaction-time','light-colors']
+    ecology=CONFIG['topics'][position['ecology']]
+    assert [x['name'] for x in ecology['children']]==['捉放法','生態世界']
     # Adding ONE MORE lesson must continue to pass CI, regardless of current count.
     data = json.loads(json.dumps(CONFIG))
     test_id = f'auto-test-lesson-{len(SOURCES)}'
@@ -53,6 +70,8 @@ def test():
     assert "const PORTAL_BUILD_ID='__GG_BUILD_ID__';" in js
     assert "const PORTAL_VERSION='__GG_PORTAL_VERSION__';" in js
     assert "id==='portal-upgrade'" in js
+    assert "if(e.id==='digestion-simulator')" in js
+    assert "navigator.onLine && local" in js or "!navigator.onLine && local" in js
     assert 'setInterval(()=>checkPortalVersion' not in js
     assert html.index('id="update-check"') < html.index('class="offline-entry"')
     assert '更新入口網站' not in html
