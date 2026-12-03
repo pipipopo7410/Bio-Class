@@ -62,6 +62,10 @@ function destination(e){
   if(e.entry?.type==='taxonomy')return `./taxonomy.html?stage=${e.entry.stage}${local?'&local=1':''}`;
   // 捉放法鏡像可能因建置失敗而不存在；由 click handler 驗證後才使用。
   if(e.id==='ecology-mark-recapture')return e.url;
+  // 消化網站有獨立的 PWA 與大量資源：連網時必須使用原始正式網址。
+  // 只有真的離線、且已下載本站鏡像時，才使用本機的消化網站。
+  if(e.id==='digestion-simulator')return (!navigator.onLine && local)
+    ? `./apps/${encodeURIComponent(id)}/index.html` : e.url;
   return local?`./apps/${encodeURIComponent(id)}/index.html`:e.url;
 }
 async function refreshOfflineLocations(){
@@ -171,6 +175,9 @@ $('back-button').addEventListener('click',goHome);
 window.addEventListener('popstate',render);
 window.addEventListener('hashchange',render);
 window.addEventListener('resize',updateGridLayout);
+// 網路狀態變動時，更新消化網站的原站／已下載鏡像連結。
+window.addEventListener('online',render);
+window.addEventListener('offline',render);
 $('install-help').addEventListener('click',()=>dialog.showModal());
 $('close-install').addEventListener('click',()=>{dialog.close();applyPendingUpdate();});
 $('done-install').addEventListener('click',()=>{dialog.close();applyPendingUpdate();});

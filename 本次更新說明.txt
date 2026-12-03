@@ -1,0 +1,9 @@
+Bio-Class v5.3.15｜神經新增第三層「小活動」
+
+首頁 → 神經 → 字卡／3D／小活動 → 測聽到的頻率／測反應時間／光的三原色＋負片後像。
+
+這次因新增第三層選單，需要同時覆蓋 apps.json、app.js、index.html。
+未來第三層內再新增活動，只需修改 apps.json。
+
+GitHub 網頁版上傳：從本 ZIP 解壓縮，進入儲存庫根目錄的 Add file → Upload files，至少確保 apps.json、app.js、index.html 三個根目錄檔案覆蓋成功。
+GitHub Actions 成功後按首頁右上角更新鍵，應顯示 v5.3.15。

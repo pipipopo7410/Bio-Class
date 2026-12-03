@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "buildReady": false,
-  "siteVersion": "5.3.12",
+  "siteVersion": "5.3.17",
   "modules": [],
   "note": "來源預覽；部署時從 apps.json 重新建置"
 }

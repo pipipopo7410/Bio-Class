@@ -1,0 +1,10 @@
+v5.3.14｜生態單元整合
+
+首頁原「捉放法」改名「生態」，保留同一個首頁位置。
+生態二層入口：①捉放法 ②生態世界。
+生態世界：https://pipipopo7410.github.io/Ecology-World/
+捉放法：https://pipipopo7410.github.io/Ecology-MarkRecapture/
+
+首頁仍為 13 張卡片，雙人 PK 與兩個外部連結位置不變。
+新增生態世界自動鏡像來源，實際離線可用性須在 iPad 斷網測試。
+GitHub 網頁版上傳請留意 tests/ 及 scripts/ 子資料夾。
