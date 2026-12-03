@@ -1,5 +1,5 @@
 {
-  "version": "5.3.13",
+  "version": "5.3.14",
   "title": "剛剛の數位小教室",
   "topics": [
     {
@@ -148,9 +148,20 @@
       ]
     },
     {
-      "id": "ecology-mark-recapture",
-      "name": "捉放法",
-      "url": "https://pipipopo7410.github.io/Ecology-MarkRecapture/"
+      "id": "ecology",
+      "name": "生態",
+      "children": [
+        {
+          "id": "ecology-mark-recapture",
+          "name": "捉放法",
+          "url": "https://pipipopo7410.github.io/Ecology-MarkRecapture/"
+        },
+        {
+          "id": "ecology-world",
+          "name": "生態世界",
+          "url": "https://pipipopo7410.github.io/Ecology-World/"
+        }
+      ]
     },
     {
       "id": "bio-pk",
