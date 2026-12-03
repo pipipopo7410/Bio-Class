@@ -40,7 +40,22 @@ async function getCatalog(){
   try{const r=await fetch('./apps.json?build='+encodeURIComponent(PORTAL_BUILD_ID),{cache:'no-store'});if(!r.ok)throw new Error('讀取失敗');return normalize((await r.json()).topics);}
   catch(err){console.warn('無法取得最新清單，使用本機備援',err);return normalize(fallbackData.topics);}
 }
-function sectionTopic(){const m=location.hash.match(/^#\/([a-zA-Z0-9_-]+)$/);return m?catalog.find(t=>t.id===m[1]&&t.children):null;}
+// Nested lesson categories: #/nervous-topic/nervous-activities, etc.
+function sectionPath(){
+ const match=location.hash.match(/^#\/([a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*)$/);
+ return match?match[1].split('/'):[];
+}
+function sectionTopic(){
+ let entries=catalog, topic=null;
+ for(const id of sectionPath()){
+  topic=entries.find(e=>e.id===id&&Array.isArray(e.children));
+  if(!topic)return null;
+  entries=topic.children;
+ }
+ return topic;
+}
+function currentSectionHash(){return '#/'+sectionPath().join('/');}
+
 function destination(e){
   const id=e.entry?.type==='taxonomy'?'taxonomy':e.id;
   const local=cachedModules.has(id);
@@ -68,7 +83,13 @@ async function refreshOfflineLocations(){
   render();
  }catch(err){console.warn('目前不使用本機教材入口',err);}
 }
-function goHome(){if(location.hash){history.pushState(null,'',location.pathname+location.search);render();applyPendingUpdate();}}
+function goHome(){
+ const path=sectionPath();
+ if(!path.length)return;
+ const target=path.length>1?'#/'+path.slice(0,-1).join('/'):location.pathname+location.search;
+ history.pushState(null,'',target);
+ render();applyPendingUpdate();
+}
 function updateGridLayout(){
   if(grid.classList.contains('children')){
     grid.style.removeProperty('--home-cols');
@@ -113,7 +134,7 @@ function render(){
       if(e.style==='gray')a.classList.add('tile-gray');
       else a.style.backgroundColor=e.id==='ecology-mark-recapture'?'#E8F2DF':palette[(i+offset)%palette.length];
       const title=document.createElement('span');title.textContent=e.name;a.append(title);
-      if(e.children){a.href='#/'+e.id;a.addEventListener('click',evt=>{evt.preventDefault();history.pushState(null,'',a.getAttribute('href'));render();});}
+      if(e.children){a.href=(current?'#/'+sectionPath().concat(e.id).join('/'):'#/'+e.id);a.addEventListener('click',evt=>{evt.preventDefault();history.pushState(null,'',a.getAttribute('href'));render();});}
       else {
         a.href=destination(e);
         if(e.id==='ecology-mark-recapture'){

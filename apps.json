@@ -1,5 +1,5 @@
 {
-  "version": "5.3.14",
+  "version": "5.3.15",
   "title": "剛剛の數位小教室",
   "topics": [
     {
@@ -70,6 +70,27 @@
           "name": "3D",
           "url": "https://pipipopo7410.github.io/Nervous-3D/",
           "offlineMaxBytes": 180000000
+        },
+        {
+          "id": "nervous-activities",
+          "name": "小活動",
+          "children": [
+            {
+              "id": "hearing-frequency",
+              "name": "測聽到的頻率",
+              "url": "https://pipipopo7410.github.io/Hz/"
+            },
+            {
+              "id": "reaction-time",
+              "name": "測反應時間",
+              "url": "https://pipipopo7410.github.io/Reaction-Time/"
+            },
+            {
+              "id": "light-colors",
+              "name": "光的三原色＋負片後像",
+              "url": "https://pipipopo7410.github.io/Light/"
+            }
+          ]
         }
       ]
     },
