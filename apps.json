@@ -1,5 +1,5 @@
 {
-  "version": "5.3.15",
+  "version": "5.3.16",
   "title": "剛剛の數位小教室",
   "topics": [
     {
@@ -95,14 +95,20 @@
       ]
     },
     {
-      "id": "glucose",
-      "name": "血糖",
-      "url": "https://pipipopo7410.github.io/Glucose-WordCards/"
-    },
-    {
-      "id": "ammonia",
-      "name": "排氨",
-      "url": "https://pipipopo7410.github.io/Ammonia-WordCards/"
+      "id": "homeostasis",
+      "name": "恆定",
+      "children": [
+        {
+          "id": "glucose",
+          "name": "血糖",
+          "url": "https://pipipopo7410.github.io/Glucose-WordCards/"
+        },
+        {
+          "id": "ammonia",
+          "name": "排氨",
+          "url": "https://pipipopo7410.github.io/Ammonia-WordCards/"
+        }
+      ]
     },
     {
       "id": "reproduction",
