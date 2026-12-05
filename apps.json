@@ -1,5 +1,5 @@
 {
-  "version": "5.3.17",
+  "version": "5.3.19",
   "title": "剛剛の數位小教室",
   "topics": [
     {
@@ -184,9 +184,9 @@
           "url": "https://pipipopo7410.github.io/Ecology-MarkRecapture/"
         },
         {
-          "id": "ecology-world",
+          "id": "ecology-world-v2",
           "name": "生態世界",
-          "url": "https://pipipopo7410.github.io/Ecology-World/"
+          "url": "https://pipipopo7410.github.io/Ecology-World2/"
         }
       ]
     },
