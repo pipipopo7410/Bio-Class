@@ -19,6 +19,7 @@ on:
       - 'offline.css'
       - 'assets/**'
       - 'scripts/**'
+      - 'tests/**'
       - '.github/workflows/build-offline.yml'
   schedule:
     # Sunday 03:00 Taiwan time; updated lesson repositories are mirrored weekly.
