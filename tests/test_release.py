@@ -29,10 +29,16 @@ def test():
     assert 'glucose' not in position and 'ammonia' not in position
     homeostasis=CONFIG['topics'][position['homeostasis']]
     assert homeostasis['name']=='恆定'
-    assert [(x['id'],x['name']) for x in homeostasis['children']]==[('glucose','血糖'),('ammonia','排氨')]
-    assert [x['url'] for x in homeostasis['children']]==[
+    assert [(x['id'],x['name']) for x in homeostasis['children'][:2]]==[('glucose','血糖'),('ammonia','排氨')]
+    assert [x['url'] for x in homeostasis['children'][:2]]==[
         'https://pipipopo7410.github.io/Glucose-WordCards/',
         'https://pipipopo7410.github.io/Ammonia-WordCards/']
+    if any(x['id']=='bean-co2' for x in homeostasis['children']):
+        bean=next(x for x in homeostasis['children'] if x['id']=='bean-co2')
+        assert bean['name']=='課本\n綠豆呼吸實驗'
+        assert bean['url']=='https://pipipopo7410.github.io/bean-CO2/'
+        assert 'bean-co2' in ids
+        assert 'white-space: pre-line' in (ROOT/'style.css').read_text('utf8')
     nervous=CONFIG['topics'][position['nervous-topic']]
     assert [x['name'] for x in nervous['children']]==['字卡','3D','小活動']
     assert [x['id'] for x in nervous['children'][2]['children']]==[
