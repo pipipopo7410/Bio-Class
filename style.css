@@ -125,3 +125,6 @@ html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none}
 
 /* v5.3.8: PK is our own lesson, displayed in the neutral gray family without an external-site badge. */
 .grid-stage .grid .tile-gray{color:#465065!important;background:linear-gradient(145deg,#f9f9fb 0%,#f1f2f5 57%,#e9ecf1 100%)!important;border:1px solid rgba(215,220,228,.92);box-shadow:0 5px 12px rgba(76,88,103,.06)}
+
+/* Preserve intentional line breaks in lesson names. */
+.grid.children .tile span { white-space: pre-line; }

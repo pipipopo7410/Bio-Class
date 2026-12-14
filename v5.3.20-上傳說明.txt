@@ -1,0 +1,1 @@
+以現行線上 v5.3.19 清單及已部署的 v5.3.17 程式基準修改。手機依序覆蓋 tests/test_release.py、style.css、apps.json。未包含尚未部署的 PWA 圖示修正。
