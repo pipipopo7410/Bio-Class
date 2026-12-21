@@ -1,5 +1,5 @@
 {
-  "version": "5.3.20",
+  "version": "5.3.21",
   "title": "剛剛の數位小教室",
   "topics": [
     {
@@ -112,6 +112,11 @@
           "id": "bean-co2",
           "name": "課本\n綠豆呼吸實驗",
           "url": "https://pipipopo7410.github.io/bean-CO2/"
+        },
+        {
+          "id": "nitrogen-waste-feynman",
+          "name": "氮廢何來何去？\n系統整合",
+          "url": "https://pipipopo7410.github.io/NitrogenWaste-Feynman/"
         }
       ]
     },
