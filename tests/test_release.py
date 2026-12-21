@@ -29,10 +29,19 @@ def test():
     assert 'glucose' not in position and 'ammonia' not in position
     homeostasis=CONFIG['topics'][position['homeostasis']]
     assert homeostasis['name']=='恆定'
-    assert [(x['id'],x['name']) for x in homeostasis['children'][:2]]==[('glucose','血糖'),('ammonia','排氨')]
-    assert [x['url'] for x in homeostasis['children'][:2]]==[
-        'https://pipipopo7410.github.io/Glucose-WordCards/',
-        'https://pipipopo7410.github.io/Ammonia-WordCards/']
+    home_by_id={x['id']:x for x in homeostasis['children']}
+    assert home_by_id['glucose']['name']=='血糖'
+    assert home_by_id['glucose']['url']=='https://pipipopo7410.github.io/Glucose-WordCards/'
+    assert home_by_id['ammonia']['name']=='排氨\n（字卡）'
+    assert home_by_id['ammonia']['url']=='https://pipipopo7410.github.io/Ammonia-WordCards/'
+    assert home_by_id['nitrogen-waste-feynman']['name']=='排氨\n（系統整合）'
+    assert home_by_id['nitrogen-waste-feynman']['url']=='https://pipipopo7410.github.io/NitrogenWaste-Feynman/'
+    assert [x['id'] for x in homeostasis['children'][:4]]==['glucose','bean-co2','ammonia','nitrogen-waste-feynman']
+    assert {'ammonia','nitrogen-waste-feynman'}.issubset(ids)
+    css=(ROOT/'style.css').read_text('utf8')
+    assert '.grid.children.homeostasis-grid{grid-template-columns:repeat(2,minmax(0,1fr))' in css
+    assert '.grid.children.homeostasis-grid .tile-subtitle' in css
+    assert "grid.classList.toggle('homeostasis-grid',current?.id==='homeostasis')" in (ROOT/'app.js').read_text('utf8')
     if any(x['id']=='bean-co2' for x in homeostasis['children']):
         bean=next(x for x in homeostasis['children'] if x['id']=='bean-co2')
         assert bean['name']=='課本\n綠豆呼吸實驗'

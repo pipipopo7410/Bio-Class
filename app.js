@@ -119,6 +119,7 @@ function render(){
   section.hidden=!current;
   if(current)sectionName.textContent=current.name;
   grid.classList.toggle('children',!!current);
+  grid.classList.toggle('homeostasis-grid',current?.id==='homeostasis');
   const offset=current?catalog.findIndex(t=>t.id===current.id)*2:0;
   const tiles=entries.map((e,i)=>{
     const a=document.createElement('a');a.className='tile';
@@ -136,8 +137,20 @@ function render(){
       // 教師自製教材沿用目前分頁；只有明確標為 external 的兩站才另開分頁。
       a.target='_self';
       if(e.style==='gray')a.classList.add('tile-gray');
-      else a.style.backgroundColor=e.id==='ecology-mark-recapture'?'#E8F2DF':palette[(i+offset)%palette.length];
-      const title=document.createElement('span');title.textContent=e.name;a.append(title);
+      else {
+        // Keep existing homeostasis colours when the two nitrogen lessons are paired.
+        const slot=current?.id==='homeostasis'?({glucose:0,ammonia:1,'bean-co2':2,'nitrogen-waste-feynman':3}[e.id]??i):i;
+        a.style.backgroundColor=e.id==='ecology-mark-recapture'?'#E8F2DF':palette[(slot+offset)%palette.length];
+      }
+      const title=document.createElement('span');
+      if(current?.id==='homeostasis'&&(e.id==='ammonia'||e.id==='nitrogen-waste-feynman')&&e.name.includes('\n')){
+        const [main,...rest]=e.name.split('\n');
+        title.textContent=main;
+        const sub=document.createElement('small');sub.className='tile-subtitle';sub.textContent=rest.join('\n');
+        title.append(sub);
+        a.setAttribute('aria-label',main+' '+sub.textContent);
+      }else title.textContent=e.name;
+      a.append(title);
       if(e.children){a.href=(current?'#/'+sectionPath().concat(e.id).join('/'):'#/'+e.id);a.addEventListener('click',evt=>{evt.preventDefault();history.pushState(null,'',a.getAttribute('href'));render();});}
       else {
         a.href=destination(e);

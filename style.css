@@ -128,3 +128,9 @@ html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none}
 
 /* Preserve intentional line breaks in lesson names. */
 .grid.children .tile span { white-space: pre-line; }
+
+/* v5.3.22: pair nitrogen lessons without changing any other category. */
+.grid.children.homeostasis-grid{grid-template-columns:repeat(2,minmax(0,1fr));height:100%;max-height:calc(2 * clamp(130px,23vh,220px) + clamp(9px,1.2vw,17px));grid-auto-rows:minmax(0,1fr);align-self:flex-start}
+.grid.children.homeostasis-grid>.tile{min-height:0;min-width:0}
+.grid.children.homeostasis-grid .tile-subtitle{display:block;font-size:.62em;line-height:1.4;font-weight:600;letter-spacing:.02em;color:#677387;margin-top:.16em;white-space:normal}
+@media(max-width:650px){.grid.children.homeostasis-grid{max-height:calc(300px + clamp(9px,1.2vw,17px))}}

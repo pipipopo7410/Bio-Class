@@ -1,5 +1,5 @@
 {
-  "version": "5.3.21",
+  "version": "5.3.22",
   "title": "剛剛の數位小教室",
   "topics": [
     {
@@ -104,18 +104,18 @@
           "url": "https://pipipopo7410.github.io/Glucose-WordCards/"
         },
         {
-          "id": "ammonia",
-          "name": "排氨",
-          "url": "https://pipipopo7410.github.io/Ammonia-WordCards/"
-        },
-        {
           "id": "bean-co2",
           "name": "課本\n綠豆呼吸實驗",
           "url": "https://pipipopo7410.github.io/bean-CO2/"
         },
         {
+          "id": "ammonia",
+          "name": "排氨\n（字卡）",
+          "url": "https://pipipopo7410.github.io/Ammonia-WordCards/"
+        },
+        {
           "id": "nitrogen-waste-feynman",
-          "name": "氮廢何來何去？\n系統整合",
+          "name": "排氨\n（系統整合）",
           "url": "https://pipipopo7410.github.io/NitrogenWaste-Feynman/"
         }
       ]
