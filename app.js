@@ -134,6 +134,7 @@ function render(){
   section.hidden=!current;
   if(current)sectionName.textContent=current.name;
   grid.classList.toggle('children',!!current);
+  grid.classList.toggle('nutrition-grid',current?.id==='nutrition');
   grid.classList.toggle('homeostasis-grid',current?.id==='homeostasis');
   const offset=current?catalog.findIndex(t=>t.id===current.id)*2:0;
   const tiles=entries.map((e,i)=>{
@@ -154,11 +155,14 @@ function render(){
       if(e.style==='gray')a.classList.add('tile-gray');
       else {
         // Keep existing homeostasis colours when the two nitrogen lessons are paired.
-        const slot=current?.id==='homeostasis'?({glucose:0,ammonia:1,'bean-co2':2,'nitrogen-waste-feynman':3}[e.id]??i):i;
+        const slot=current?.id==='homeostasis'?({glucose:0,ammonia:1,'bean-co2':2,'nitrogen-waste-feynman':3}[e.id]??i):
+          current?.id==='nutrition'?({'digestion-simulator':0,enzyme:1,'digestion-3d':2}[e.id]??i):i;
         a.style.backgroundColor=e.id==='ecology-mark-recapture'?'#E8F2DF':palette[(slot+offset)%palette.length];
       }
       const title=document.createElement('span');
-      if(current?.id==='homeostasis'&&(e.id==='ammonia'||e.id==='nitrogen-waste-feynman')&&e.name.includes('\n')){
+      const paired=(current?.id==='homeostasis'&&(e.id==='ammonia'||e.id==='nitrogen-waste-feynman')) ||
+        (current?.id==='nutrition'&&(e.id==='digestion-simulator'||e.id==='digestion-3d'));
+      if(paired&&e.name.includes('\n')){
         const [main,...rest]=e.name.split('\n');
         title.textContent=main;
         const sub=document.createElement('small');sub.className='tile-subtitle';sub.textContent=rest.join('\n');

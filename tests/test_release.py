@@ -21,7 +21,11 @@ def test():
     assert position['bio-pk'] < position['external-human-atlas'] < position['external-bioscape']
     assert CONFIG['topics'][position['bio-pk']]['style'] == 'gray'
     nutrition=CONFIG['topics'][position['nutrition']]
-    assert [x['name'] for x in nutrition['children']] == ['人體消化', '酵素']
+    assert [x['name'] for x in nutrition['children']] == ['人體消化\n（2D 遊戲）', '人體消化\n（3D 旅程）', '酵素']
+    assert [x['id'] for x in nutrition['children']]==['digestion-simulator','digestion-3d','enzyme']
+    assert nutrition['children'][1]['url']=='https://pipipopo7410.github.io/Digestion-3D/'
+    assert ids.count('digestion-3d')==1
+    assert 'prepareDigestionLink(a,e.url)' in (ROOT/'app.js').read_text('utf8')
     digestion=next(x for x in nutrition['children'] if x['id']=='digestion-simulator')
     assert digestion['url']=='https://pipipopo7410.github.io/Digestion-Simulator/'
     # 合併首頁卡片時，不得繼續用舊的固定卡片數量阻止 GitHub Pages 部署。
