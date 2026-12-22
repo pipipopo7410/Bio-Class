@@ -114,6 +114,21 @@ function updateGridLayout(){
   grid.style.setProperty('--home-cols',String(cols));
   grid.style.setProperty('--home-rows',String(Math.ceil(count/cols)));
 }
+// 原站的離線程式可能在導覽前就出錯。只對有該註冊的裝置預先確認備用頁。
+async function prepareDigestionLink(a, url){
+  if(!navigator.onLine || location.protocol==='file:' || !navigator.serviceWorker)return;
+  try{
+    const scope=new URL(url,location.href);
+    if(scope.origin!==location.origin)return;
+    const reg=await navigator.serviceWorker.getRegistration(scope.href);
+    if(!reg?.active || reg.scope!==scope.href)return;
+    const backup=new URL('./apps/digestion-simulator/index.html',SITE_ROOT);
+    const check=await fetch(backup.href,{method:'HEAD',cache:'no-store'});
+    if(check.ok && check.headers.get('content-type')?.includes('text/html') && navigator.onLine){
+      a.href=backup.href;
+    }
+  }catch(_err){ /* 無法確認備用頁時，保留原連結。 */ }
+}
 function render(){
   const current=sectionTopic(),entries=current?current.children:catalog;
   section.hidden=!current;
@@ -154,6 +169,15 @@ function render(){
       if(e.children){a.href=(current?'#/'+sectionPath().concat(e.id).join('/'):'#/'+e.id);a.addEventListener('click',evt=>{evt.preventDefault();history.pushState(null,'',a.getAttribute('href'));render();});}
       else {
         a.href=destination(e);
+        if(e.id==='digestion-simulator' && navigator.onLine && location.protocol!=='file:'){
+          const ready=prepareDigestionLink(a,e.url);
+          a.addEventListener('click',async evt=>{
+            if(evt.defaultPrevented||evt.button!==0||evt.metaKey||evt.ctrlKey||evt.shiftKey||evt.altKey)return;
+            evt.preventDefault();
+            await Promise.race([ready,new Promise(resolve=>setTimeout(resolve,1500))]);
+            if(sectionTopic()?.id==='nutrition')location.assign(navigator.onLine?a.href:destination(e));
+          });
+        }
         if(e.id==='ecology-mark-recapture'){
           // Same-origin mirror only when actually deployed (or available offline).
           // Otherwise use the known working original site in this same tab.
