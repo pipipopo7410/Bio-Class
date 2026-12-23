@@ -22,6 +22,7 @@ function normalize(list){
     if(!e||typeof e.id!=='string'||typeof e.name!=='string'||ids.has(e.id))return null;
     ids.add(e.id);const t={id:e.id,name:e.name};
     if(Array.isArray(e.children)&&e.children.length)t.children=e.children.map(norm).filter(Boolean);
+    else if(e.developing===true)t.developing=true;
     else if(isSafeUrl(e.url))t.url=e.url;
     else return null;
     // These are links only: never convert external resources into offline modules.
@@ -134,10 +135,19 @@ function render(){
   section.hidden=!current;
   if(current)sectionName.textContent=current.name;
   grid.classList.toggle('children',!!current);
+  grid.classList.toggle('tools-grid',current?.id==='learning-tools');
   grid.classList.toggle('nutrition-grid',current?.id==='nutrition');
   grid.classList.toggle('homeostasis-grid',current?.id==='homeostasis');
   const offset=current?catalog.findIndex(t=>t.id===current.id)*2:0;
   const tiles=entries.map((e,i)=>{
+    if(e.developing){
+      const card=document.createElement('button');
+      card.type='button';card.disabled=true;card.className='tile developing';
+      const title=document.createElement('span');title.textContent=e.name;
+      const status=document.createElement('small');status.textContent='開發中';
+      card.append(title,status);
+      return card;
+    }
     const a=document.createElement('a');a.className='tile';
     if(e.external){
       a.classList.add('tile-external');

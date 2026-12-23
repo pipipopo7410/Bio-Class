@@ -20,6 +20,11 @@ def test():
     position={x['id']:i for i,x in enumerate(CONFIG['topics'])}
     assert position['bio-pk'] < position['external-human-atlas'] < position['external-bioscape']
     assert CONFIG['topics'][position['bio-pk']]['style'] == 'gray'
+    tools=CONFIG['topics'][position['learning-tools']]['children']
+    assert [t['name'] for t in tools]==['自學','思維導圖','數據做圖','統計','閃卡練習']
+    assert tools[0]['url']=='https://pipipopo7410.github.io/by-yourself/' and 'by-yourself' in ids
+    for tool in tools[1:]:
+        assert tool.get('developing') is True and 'url' not in tool and tool['id'] not in ids
     nutrition=CONFIG['topics'][position['nutrition']]
     assert [x['name'] for x in nutrition['children']] == ['人體消化\n（2D 遊戲）', '人體消化\n（3D 旅程）', '酵素']
     assert [x['id'] for x in nutrition['children']]==['digestion-simulator','digestion-3d','enzyme']

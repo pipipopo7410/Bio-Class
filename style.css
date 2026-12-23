@@ -134,3 +134,10 @@ html,body{height:100%;width:100%;overflow:hidden;overscroll-behavior:none}
 .grid.children.nutrition-grid>.tile,.grid.children.homeostasis-grid>.tile{min-height:0;min-width:0}
 .grid.children.nutrition-grid .tile-subtitle,.grid.children.homeostasis-grid .tile-subtitle{display:block;font-size:.62em;line-height:1.4;font-weight:600;letter-spacing:.02em;color:#677387;margin-top:.16em;white-space:normal}
 @media(max-width:650px){.grid.children.nutrition-grid,.grid.children.homeostasis-grid{max-height:calc(300px + clamp(9px,1.2vw,17px))}}
+
+.grid.children.tools-grid{height:100%;max-height:460px;grid-template-rows:repeat(2,minmax(0,1fr))}
+.grid.children.tools-grid>.tile{min-height:0;padding:6px}
+.grid.children .tile.developing{font:inherit;appearance:none;opacity:1;background:#f1f2f6;color:#616c7c;cursor:default;transform:none;box-shadow:none;align-content:center;gap:.35em}
+.tile.developing small{font-size:clamp(13px,1.5vw,17px);color:#687287;letter-spacing:.06em}
+@media(max-width:650px) and (orientation:portrait){.grid.children.tools-grid{grid-template-rows:repeat(3,minmax(0,1fr));max-height:480px}}
+@media(max-width:650px) and (orientation:landscape){.grid.children.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

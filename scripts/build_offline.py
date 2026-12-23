@@ -54,6 +54,8 @@ def derive_sources(config: dict) -> list[dict]:
             if 'children' in entry:
                 walk(entry['children'], name)
                 continue
+            if entry.get('developing') is True:
+                continue
             url = entry.get('url')
             if not isinstance(url, str):
                 raise ValueError(f'{eid} 缺少網址')
